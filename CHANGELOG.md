@@ -7,7 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
+## [1.8.0] - 2026-11-11
+
+### Changed
+- AI: migrated to NovaAIKit 1.0.0 (one AI feature set across Jordan's macOS apps). AI on/off switch, backend
+  picker (Auto, Ollama, MLX, TinyLLM, TinyChat, OpenWebUI, Nova Gateway, OpenRouter, OpenAI), model picker,
+  editable URLs, Auto failover with timeouts and retries, status indicator, and output validation. Settings > AI
+  now hosts `NovaAISettingsView`; the "Describe it in English" section shows `NovaAIStatusIndicator` and where
+  each suggestion came from ("AI · Ollama (model)" / "Built-in").
+- "Describe it in English" always works: when AI is off, unreachable, or its reply fails the rsync allow-list
+  validator (after one corrective retry), the new built-in phrase matcher (`RsyncIntentHeuristics`) proposes
+  the command. Suggestions are still never executed automatically.
+
+### Security
+- API keys live only in the Keychain under `com.jkoch.rsyncgui.<backend>`, and are only sent over https.
+  One-time migration moves the old OpenAI key (`com.digitalnoise.RsyncGUI` / `AIBackend_OpenAI_Key`) and the
+  old OpenRouter key (`com.jordankoch.rsyncgui.openrouter`) and deletes the legacy items. Plaintext UserDefaults
+  secrets of the removed backends are deleted.
+
+### Removed
+- The app's own AI client code: `AIBackendManager` (+Enhanced), `AIBackendStatusMenu`, `LLMLoadBalancerService`,
+  `ModelRegistry`/`LoadBalancer`, `OpenRouterProvider`, `KeychainStore`, `LLMBackendType`, `LLMSupportTypes`.
+- Google Cloud, Azure, AWS and IBM Watson backends (their stored secrets are deleted on first launch).
+
+### Fixed
+- Zero-warning Release build: app icon set entries with no valid macOS slot, and accent/widget background colour
+  names that pointed at missing assets. The widget now takes its version from the project.
+
+### Added (developed after 1.7.4; the load balancer below is superseded by NovaAIKit in this release)
 - **Multi-model LLM load balancing.** Shared load balancer that spreads AI work
   across every enabled, healthy model using a least-busy policy with health-gated
   failover. Three independent, persisted toggles compose the pool: all local

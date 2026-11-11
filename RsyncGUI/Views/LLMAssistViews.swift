@@ -2,14 +2,15 @@
 //  LLMAssistViews.swift
 //  RsyncGUI
 //
-//  UI for the multi-model load balancer and the "Describe it in English" rsync
-//  assistant. The assistant NEVER executes anything — it only surfaces a validated
+//  UI for the "Describe it in English" rsync assistant (NovaAIKit) and the AI
+//  settings pane. The assistant NEVER executes anything — it only surfaces a validated
 //  command for review and pre-fills the builder on explicit user action.
 //
 //  Author: Jordan Koch
 //
 
 import SwiftUI
+import NovaAIKit
 
 // MARK: - Assistant view model
 
@@ -17,49 +18,56 @@ import SwiftUI
 final class RsyncAssistViewModel: ObservableObject {
     @Published var intent: String = ""
     @Published var isGenerating = false
+    /// The model's raw reply (only when the suggestion came from AI).
     @Published var rawResponse: String?
     @Published var parsed: RsyncCommand?
-    @Published var errorMessage: String?
-    @Published var rejected = false   // got output, but it failed validation
+    /// "AI · Ollama (qwen3:8b)" or "Built-in".
+    @Published var sourceLabel: String?
+    @Published var isAISuggestion = false
+    /// Why the built-in suggestion was used (AI off / unreachable / reply rejected), or nil.
+    @Published var notice: String?
+    /// True when AI answered but its reply failed the safety validator (twice) and was replaced.
+    @Published var rejected = false
 
-    private let balancer = LLMLoadBalancerService.shared
+    let ai: NovaAI
 
-    /// Whether the feature is usable right now (a balancing toggle is on). This is
-    /// the graceful gate — when false the UI disables itself with a clear reason.
-    var isAvailable: Bool { balancer.isBalancingEnabled }
-
-    var unavailableReason: String {
-        "No LLM backend is enabled. Turn on Local, Frontier, or Nova Gateway in Settings → AI Assist."
+    init(ai: NovaAI? = nil) {
+        self.ai = ai ?? AppAI.shared
     }
 
-    /// Ask the balanced LLM for a command, then validate it. Fully guarded: a
-    /// missing backend or malformed output produces a message, never a crash.
+    /// Always usable: with AI off or down the built-in phrase matcher answers.
+    var isAvailable: Bool { true }
+
+    /// Ask AI (Auto failover, retries, timeouts) for a command and validate it; on any failure use the built-in
+    /// suggestion. Never throws, never executes anything.
     func generate(sources: [String], destination: String?) async {
         let trimmed = intent.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        guard isAvailable else { errorMessage = unavailableReason; return }
 
         isGenerating = true
         rawResponse = nil
         parsed = nil
-        errorMessage = nil
+        notice = nil
         rejected = false
         defer { isGenerating = false }
 
-        let system = RsyncPromptBuilder.systemPrompt()
-        let user = RsyncPromptBuilder.userPrompt(intent: trimmed, sources: sources, destination: destination)
-
-        do {
-            let response = try await balancer.generate(prompt: user, systemPrompt: system)
-            rawResponse = response
-            if let command = parseRsyncSuggestion(response) {
-                parsed = command
-            } else {
-                rejected = true
-                errorMessage = "The model's reply was not a clean rsync command and was rejected for safety."
-            }
-        } catch {
-            errorMessage = error.localizedDescription
+        let request = NovaAIRequest(prompt: RsyncPromptBuilder.userPrompt(intent: trimmed, sources: sources,
+                                                                          destination: destination),
+                                    system: RsyncPromptBuilder.systemPrompt(), temperature: 0.2, maxTokens: 300)
+        let result = await ai.generate(request, validate: RsyncSuggestionValidator.validate) {
+            RsyncIntentHeuristics.suggest(intent: trimmed, sources: sources, destination: destination)
+        }
+        parsed = result.value
+        sourceLabel = result.source.label
+        isAISuggestion = result.isAI
+        rawResponse = result.response?.text
+        switch result.source {
+        case .ai: notice = nil
+        case .fallback(.disabled): notice = "AI is off — suggested by the built-in phrase matcher."
+        case .fallback(.unavailable(let why)): notice = "AI unavailable (\(why)) — suggested by the built-in phrase matcher."
+        case .fallback(.validationFailed):
+            rejected = true
+            notice = "The AI reply was not a clean rsync command and was rejected for safety — showing the built-in suggestion."
         }
     }
 }
@@ -74,14 +82,12 @@ struct RsyncAssistSection: View {
     var body: some View {
         FormSection(title: "Describe it in English (AI)") {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Describe what you want in plain English. The balanced LLM proposes an rsync command for you to review — nothing runs automatically.")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-
-                if !model.isAvailable {
-                    Label(model.unavailableReason, systemImage: "exclamationmark.triangle")
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Describe what you want in plain English. AI (or the built-in matcher when AI is off) proposes an rsync command for you to review — nothing runs automatically.")
                         .font(.caption)
-                        .foregroundColor(.orange)
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    NovaAIStatusIndicator(ai: model.ai)
                 }
 
                 HStack(alignment: .top, spacing: 8) {
@@ -107,10 +113,10 @@ struct RsyncAssistSection: View {
                               model.intent.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
 
-                if let error = model.errorMessage {
-                    Label(error, systemImage: "xmark.octagon")
+                if let notice = model.notice {
+                    Label(notice, systemImage: model.rejected ? "xmark.octagon" : "info.circle")
                         .font(.caption)
-                        .foregroundColor(.red)
+                        .foregroundColor(model.rejected ? .red : .secondary)
                 }
 
                 if let command = model.parsed {
@@ -123,8 +129,16 @@ struct RsyncAssistSection: View {
     @ViewBuilder
     private func reviewCard(_ command: RsyncCommand) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Suggested command (review before running):")
-                .font(.caption).bold()
+            HStack {
+                Text("Suggested command (review before running):")
+                    .font(.caption).bold()
+                Spacer()
+                if let label = model.sourceLabel {
+                    Label(label, systemImage: model.isAISuggestion ? "sparkles" : "wand.and.rays")
+                        .font(.caption2)
+                        .foregroundColor(.secondary)
+                }
+            }
 
             Text(command.displayString)
                 .font(.system(.body, design: .monospaced))
@@ -166,83 +180,11 @@ struct RsyncAssistSection: View {
     }
 }
 
-// MARK: - Load balancer settings pane
+// MARK: - AI settings pane
 
 struct LLMSettingsView: View {
-    @ObservedObject private var balancer = LLMLoadBalancerService.shared
-    @State private var openRouterKeyField: String = ""
-    @State private var keySaved = false
-
     var body: some View {
-        Form {
-            Section("Multi-Model Load Balancing") {
-                Toggle("Use all local models (Ollama + MLX)", isOn: $balancer.useAllLocalModels)
-                Toggle("Enable all frontier models (OpenRouter)", isOn: $balancer.enableAllFrontierModels)
-                Toggle("Use Nova Gateway (optional)", isOn: $balancer.useNovaGateway)
-                Text("Work is spread across every enabled, healthy model using a least-busy policy. Nova is never required — local and frontier work on their own.")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
-
-            Section("Endpoints") {
-                LabeledContent("Ollama") {
-                    TextField("http://localhost:11434", text: $balancer.ollamaURL)
-                        .textFieldStyle(.roundedBorder)
-                }
-                LabeledContent("Nova Gateway") {
-                    TextField(ModelRegistry.novaGatewayDefaultURL, text: $balancer.novaGatewayURL)
-                        .textFieldStyle(.roundedBorder)
-                }
-            }
-
-            Section("OpenRouter API Key (frontier models)") {
-                SecureField("sk-or-...", text: $openRouterKeyField)
-                    .textFieldStyle(.roundedBorder)
-                HStack {
-                    Button("Save Key") {
-                        balancer.setOpenRouterAPIKey(openRouterKeyField)
-                        openRouterKeyField = ""
-                        keySaved = true
-                    }
-                    if balancer.hasOpenRouterKey {
-                        Label("Key stored in Keychain", systemImage: "key.fill")
-                            .font(.caption).foregroundColor(.green)
-                    }
-                    if keySaved { Text("Saved").font(.caption).foregroundColor(.secondary) }
-                    Spacer()
-                    Button("Clear") {
-                        balancer.setOpenRouterAPIKey("")
-                        keySaved = false
-                    }
-                    .disabled(!balancer.hasOpenRouterKey)
-                }
-            }
-
-            Section("Backend Status") {
-                ForEach(balancer.failoverChain, id: \.self) { backend in
-                    let status = balancer.backendStatus[backend] ?? .disconnected
-                    HStack {
-                        Circle().fill(status.isConnected ? .green : .gray).frame(width: 9, height: 9)
-                        Text(backend.displayName)
-                        Spacer()
-                        Text(status.displayText).font(.caption).foregroundColor(.secondary)
-                    }
-                }
-                HStack {
-                    Button {
-                        Task { await balancer.refreshAllBackends() }
-                    } label: {
-                        if balancer.isRefreshing { ProgressView().controlSize(.small) }
-                        else { Text("Refresh Status") }
-                    }
-                    .disabled(balancer.isRefreshing)
-                    Spacer()
-                    Text("\(balancer.discoveredModels.count) model(s) in pool")
-                        .font(.caption).foregroundColor(.secondary)
-                }
-            }
-        }
-        .formStyle(.grouped)
-        .padding()
+        NovaAISettingsView(ai: AppAI.shared,
+                           footer: "When AI is off or unreachable, \"Describe it in English\" uses RsyncGUI's built-in phrase matcher. Suggestions are never run automatically.")
     }
 }

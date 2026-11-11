@@ -32,7 +32,7 @@ struct SettingsView: View {
 
             LLMSettingsView()
                 .tabItem {
-                    Label("AI Assist", systemImage: "sparkles")
+                    Label("AI", systemImage: "sparkles")
                 }
         }
         .frame(width: 600, height: 460)

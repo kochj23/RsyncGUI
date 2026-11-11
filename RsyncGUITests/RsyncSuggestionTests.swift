@@ -10,6 +10,7 @@
 //
 
 import XCTest
+import NovaAIKit
 @testable import RsyncGUI
 
 final class RsyncSuggestionTests: XCTestCase {
@@ -188,37 +189,28 @@ final class RsyncSuggestionTests: XCTestCase {
         XCTAssertFalse(prompt.contains("Known destination"))
     }
 
-    // MARK: - Graceful no-backend path (never crashes)
+    // MARK: - Graceful no-backend path (never crashes) — NovaAIKit
 
     @MainActor
-    func testGenerateThrowsWhenNoBackendEnabled() async {
-        let service = LLMLoadBalancerService()
-        service.useAllLocalModels = false
-        service.enableAllFrontierModels = false
-        service.useNovaGateway = false
-
-        XCTAssertFalse(service.isBalancingEnabled)
-        let pool = await service.discoverEnabledPool()
-        XCTAssertTrue(pool.isEmpty)
-
-        do {
-            _ = try await service.generate(prompt: "hi", systemPrompt: "sys")
-            XCTFail("Expected noBackendAvailable when nothing is enabled")
-        } catch let error as LLMError {
-            XCTAssertEqual(error.errorDescription, LLMError.noBackendAvailable.errorDescription)
-        } catch {
-            XCTFail("Expected LLMError.noBackendAvailable, got \(error)")
-        }
+    func testAIOffProducesBuiltInSuggestion() async {
+        let ai = AIKitAdoptionTests.makeAI(NovaAISettings(enabled: false))
+        let vm = RsyncAssistViewModel(ai: ai)
+        vm.intent = "mirror everything and delete extras"
+        XCTAssertTrue(vm.isAvailable)
+        await vm.generate(sources: ["/src/"], destination: "/dst/")
+        XCTAssertEqual(vm.parsed?.flags.contains("--delete"), true)
+        XCTAssertEqual(vm.sourceLabel, "Built-in")
+        XCTAssertFalse(vm.isAISuggestion)
+        XCTAssertNotNil(vm.notice)
+        XCTAssertFalse(vm.isGenerating)
     }
 
     @MainActor
-    func testViewModelReportsUnavailableGracefully() async {
-        let vm = RsyncAssistViewModel()
-        vm.intent = "mirror everything and delete extras"
-        // With balancing globally disabled the feature disables itself with a reason.
-        if !LLMLoadBalancerService.shared.isBalancingEnabled {
-            XCTAssertFalse(vm.isAvailable)
-            XCTAssertFalse(vm.unavailableReason.isEmpty)
-        }
+    func testEmptyIntentDoesNothing() async {
+        let vm = RsyncAssistViewModel(ai: AIKitAdoptionTests.makeAI())
+        vm.intent = "   "
+        await vm.generate(sources: [], destination: nil)
+        XCTAssertNil(vm.parsed)
+        XCTAssertNil(vm.sourceLabel)
     }
 }

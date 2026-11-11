@@ -3,8 +3,10 @@
 //  RsyncGUI
 //
 //  "Describe it in English" → rsync. The user types intent in plain English; the
-//  balanced LLM returns a concrete rsync command, which is surfaced for REVIEW and
-//  used to pre-fill the command builder.
+//  AI (NovaAIKit, see AppAI) returns a concrete rsync command, which is surfaced for
+//  REVIEW and used to pre-fill the command builder. When AI is off, unreachable, or
+//  its reply fails validation, the built-in phrase matcher (`RsyncIntentHeuristics`)
+//  produces the suggestion instead, so the feature always works.
 //
 //  CRITICAL SAFETY: the generated command is NEVER auto-executed. rsync is
 //  destructive (`--delete`), so the suggestion is only shown and used to populate
@@ -22,13 +24,14 @@
 //
 
 import Foundation
+import NovaAIKit
 
 // MARK: - Parsed command
 
 /// A validated rsync invocation extracted from LLM output. Only ever produced by
 /// `parseRsyncSuggestion`, so by construction it contains no shell metacharacters
 /// and only allow-listed rsync flags.
-struct RsyncCommand: Equatable {
+struct RsyncCommand: Equatable, Sendable {
     /// Allow-listed rsync flags in the order they appeared (e.g. `["-a", "--delete"]`).
     var flags: [String]
     /// Source operands (rsync permits several).
@@ -79,6 +82,70 @@ enum RsyncPromptBuilder {
         }
         lines.append("Return the single rsync command now.")
         return lines.joined(separator: "\n")
+    }
+}
+
+// MARK: - AI validator (NovaAIKit)
+
+enum RsyncSuggestionValidator {
+    /// The NovaAIKit validator: accept only a clean, allow-listed rsync invocation; anything else is rejected
+    /// (the kit asks the model once more with the reason, then falls back to the built-in suggestion).
+    @Sendable static func validate(_ reply: String) throws -> RsyncCommand {
+        guard let command = parseRsyncSuggestion(reply) else {
+            throw NovaAIValidationError("not a single clean rsync command (no shell operators, no -e/--rsh/--rsync-path)")
+        }
+        return command
+    }
+}
+
+// MARK: - Built-in fallback (no AI)
+
+/// Deterministic phrase matcher used when AI is off or unavailable. It only ever emits allow-listed flags and
+/// never `--delete` unless the user clearly asked to remove extras.
+enum RsyncIntentHeuristics {
+    private static let videoPatterns = ["*.mov", "*.mp4", "*.m4v", "*.mkv", "*.avi"]
+    private static let audioPatterns = ["*.mp3", "*.m4a", "*.wav", "*.aiff", "*.flac"]
+    private static let cachePatterns = ["Caches/", "*.tmp", ".cache/"]
+
+    static func suggest(intent: String, sources: [String] = [], destination: String? = nil) -> RsyncCommand {
+        let text = intent.lowercased()
+        func has(_ words: String...) -> Bool { words.contains { text.contains($0) } }
+
+        var flags = ["-a"]
+        if has("verbose", "show files", "list files") { flags.append("-v") }
+        let dest = destination?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if has("compress", "remote", "server", "ssh", "over the network", "slow link") || dest.contains(":") {
+            flags.append("-z")
+        }
+        if has("mirror", "exact copy", "delete extra", "remove extra", "delete files that", "delete anything",
+               "--delete", "identical") {
+            flags.append("--delete")
+        }
+        if has("dry run", "dry-run", "preview", "what would", "simulate", "test run") { flags.append("--dry-run") }
+        if has("checksum", "verify") { flags.append("--checksum") }
+        if has("only new", "skip existing", "ignore existing", "don't overwrite", "do not overwrite") {
+            flags.append("--ignore-existing")
+        } else if has("newer", "update") {
+            flags.append("--update")
+        }
+        if has("progress") { flags.append("--progress") }
+        if has("resume", "partial", "interrupted") { flags.append("--partial") }
+
+        if has("skip", "exclude", "without", "ignore", "except", "no ") {
+            var patterns: [String] = []
+            if has("video", "movie") { patterns += videoPatterns }
+            if has("audio", "music", "song") { patterns += audioPatterns }
+            if has("cache", "temp") { patterns += cachePatterns }
+            if has("node_modules", "node modules") { patterns.append("node_modules/") }
+            if has(".git", "git ") { patterns.append(".git/") }
+            if has(".ds_store", "ds_store") { patterns.append(".DS_Store") }
+            flags += patterns.map { "--exclude=\($0)" }
+        }
+
+        let realSources = sources.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        return RsyncCommand(flags: flags,
+                            sources: realSources.isEmpty ? ["SRC"] : realSources,
+                            destination: dest.isEmpty ? "DEST" : dest)
     }
 }
 

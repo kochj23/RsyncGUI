@@ -16,7 +16,6 @@
 		32BF2466EA616BF63BF798D7 /* ConnectionTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AB5A4475246EFD82B180AB5 /* ConnectionTest.swift */; };
 		408EF7ED937BB7A1B936420C /* RsyncOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39336941D1E7E9FE128A0BC9 /* RsyncOptions.swift */; };
 		40C92BF2B05D618ED2249847 /* TestProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1BDDADDD297E7F8CAF104D /* TestProgressView.swift */; };
-		445A92C3E85B0445DD3CE0F5 /* AIBackendManager+Enhanced.swift in Sources */ = {isa = PBXBuildFile; fileRef = A65F21CD34865F6C33A60947 /* AIBackendManager+Enhanced.swift */; };
 		6E0C8C86B83F7F2EE612B401 /* AdvancedExecutionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1300EC32CF13FEAF866BEB8 /* AdvancedExecutionService.swift */; };
 		70BA57198CF4F528DB810EA3 /* ScheduleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D721D714FA57020723CD52D /* ScheduleManager.swift */; };
 		74CE539FE55405EFCB873ACD /* ExecutionHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F670173A93CD07D603A51D71 /* ExecutionHistoryView.swift */; };
@@ -27,19 +26,23 @@
 		9578D6DFA6D15BCE1D192C26 /* ScheduleConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C90BB2EF7F2CE663C9C178A /* ScheduleConfig.swift */; };
 		96782321F1B31169E6D6A399 /* JobManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7983F3BBEEF19FF95292426B /* JobManager.swift */; };
 		9CBB5767AE7FECE6D6F329BB /* MenuBarManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0501948699D7168C7FAFCDDC /* MenuBarManager.swift */; };
-		A39615CCF66F3666DDCE7573 /* AIBackendStatusMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 525652212BC206EFC0413518 /* AIBackendStatusMenu.swift */; };
 		AA4CFE293EFB6914FFCE58B4 /* DeltaReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB4C812EF164CF579B8723D /* DeltaReport.swift */; };
 		AI1NSIGHT5SERV1CEBLD01234 /* AIInsightsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AI1NSIGHT5SERV1CEF1LEREF1 /* AIInsightsService.swift */; };
 		AI1NSIGHTV1EWBLD12345678 /* AIInsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AI1NSIGHTV1EWF1LEREF12345 /* AIInsightsView.swift */; };
-		AIBACKENDMGR1BLDFILE1234 /* AIBackendManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AIBACKENDMGR1FILEREF1234 /* AIBackendManager.swift */; };
+		B6C6A7B74F312A0B1C356420 /* AIKitAdoptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31E803502B92A162ED64D690 /* AIKitAdoptionTests.swift */; };
 		D3BAA9CF67D89D0E88613C7D /* CommandBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5031762659B84C5717A6268 /* CommandBuilderTests.swift */; };
 		D7F6F164F155BC99408EE1C9 /* ExecutionHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6078B9C270C3DFB1F180CA3F /* ExecutionHistory.swift */; };
 		DA4CAC4B477003225AE0008D /* NovaAPIServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D6711935BB89A06E2AABCA7 /* NovaAPIServer.swift */; };
 		DF2F410F530768F92DF369D8 /* RsyncGUIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41FD66F960D7C498CB704D71 /* RsyncGUIApp.swift */; };
+		E0936C51F1A935C04D0799BF /* AppAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD8FCC6E8527BC87FE6148AD /* AppAI.swift */; };
 		F141B1DEB3D4853C823634E1 /* JobDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDDE33F4C68FAC036C1E4EDE /* JobDetailView.swift */; };
 		F4722847DD83FDB3735896A7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A0D38A87F482DE72217C85 /* ContentView.swift */; };
+		FC88127518751902380A1D9A /* NovaAIKit in Frameworks */ = {isa = PBXBuildFile; productRef = BD2F9554B72135E0C0F8E910 /* NovaAIKit */; };
 		JHTV234567890BCDE12345678 /* JobHistoryTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = JHTVF123456789ABCDEF1234 /* JobHistoryTabView.swift */; };
+		LLMASSISTV1BLDFILE123456 /* LLMAssistViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = LLMASSISTV1FILEREF123456 /* LLMAssistViews.swift */; };
 		PARALL1SM1BLDFILE12345678 /* ParallelismConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = PARALL1SM1FILEREF12345678 /* ParallelismConfig.swift */; };
+		RSTESTS1BLDFILE123456789 /* RsyncSuggestionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = RSTESTS1FILEREF123456789 /* RsyncSuggestionTests.swift */; };
+		RSYNCSUGG1BLDFILE1234567 /* RsyncSuggestionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = RSYNCSUGG1FILEREF1234567 /* RsyncSuggestionService.swift */; };
 		TEST1CMDINJECT1BLDFILE123 /* CommandInjectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TEST1CMDINJECT1FILEREF123 /* CommandInjectionTests.swift */; };
 		TEST1DELTARPT1BLDFILE1234 /* DeltaReportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TEST1DELTARPT1FILEREF1234 /* DeltaReportTests.swift */; };
 		TEST1DEPCHECK1BLDFILE1234 /* DependencyCheckTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TEST1DEPCHECK1FILEREF1234 /* DependencyCheckTests.swift */; };
@@ -62,16 +65,6 @@
 		W1DGET1MAINSRC1BLD123456 /* RsyncGUIWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = W1DGET1MAINSRC1FILE123456 /* RsyncGUIWidget.swift */; };
 		W1DGET1SHARED1BLD1234567 /* SharedDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = W1DGET1SHARED1FILE1234567 /* SharedDataManager.swift */; };
 		W1DGETDATASYNC1BLDFILE12 /* WidgetDataSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = W1DGETDATASYNC1FILEREF12 /* WidgetDataSync.swift */; };
-		MODELREG1BLDFILE12345678 /* ModelRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = MODELREG1FILEREF12345678 /* ModelRegistry.swift */; };
-		OPENROUTER1BLDFILE123456 /* OpenRouterProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = OPENROUTER1FILEREF123456 /* OpenRouterProvider.swift */; };
-		KEYCHAIN1BLDFILE12345678 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = KEYCHAIN1FILEREF12345678 /* KeychainStore.swift */; };
-		LLMBALANCE1BLDFILE123456 /* LLMLoadBalancerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = LLMBALANCE1FILEREF123456 /* LLMLoadBalancerService.swift */; };
-		RSYNCSUGG1BLDFILE1234567 /* RsyncSuggestionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = RSYNCSUGG1FILEREF1234567 /* RsyncSuggestionService.swift */; };
-		LLMBTYPE1BLDFILE12345678 /* LLMBackendType.swift in Sources */ = {isa = PBXBuildFile; fileRef = LLMBTYPE1FILEREF12345678 /* LLMBackendType.swift */; };
-		LLMSUPPORT1BLDFILE123456 /* LLMSupportTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = LLMSUPPORT1FILEREF123456 /* LLMSupportTypes.swift */; };
-		LLMASSISTV1BLDFILE123456 /* LLMAssistViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = LLMASSISTV1FILEREF123456 /* LLMAssistViews.swift */; };
-		LBTESTS1BLDFILE123456789 /* LoadBalancerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = LBTESTS1FILEREF123456789 /* LoadBalancerTests.swift */; };
-		RSTESTS1BLDFILE123456789 /* RsyncSuggestionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = RSTESTS1FILEREF123456789 /* RsyncSuggestionTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -110,6 +103,7 @@
 		0C90BB2EF7F2CE663C9C178A /* ScheduleConfig.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScheduleConfig.swift; path = RsyncGUI/Models/ScheduleConfig.swift; sourceTree = "<group>"; };
 		0D721D714FA57020723CD52D /* ScheduleManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScheduleManager.swift; path = RsyncGUI/Services/ScheduleManager.swift; sourceTree = "<group>"; };
 		2D6711935BB89A06E2AABCA7 /* NovaAPIServer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NovaAPIServer.swift; path = RsyncGUI/NovaAPIServer.swift; sourceTree = "<group>"; };
+		31E803502B92A162ED64D690 /* AIKitAdoptionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AIKitAdoptionTests.swift; path = RsyncGUITests/AIKitAdoptionTests.swift; sourceTree = "<group>"; };
 		39336941D1E7E9FE128A0BC9 /* RsyncOptions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RsyncOptions.swift; path = RsyncGUI/Models/RsyncOptions.swift; sourceTree = "<group>"; };
 		41893A1D4E512F8F7C9BAC87 /* DeltaReportView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DeltaReportView.swift; path = RsyncGUI/Views/DeltaReportView.swift; sourceTree = "<group>"; };
 		41FD66F960D7C498CB704D71 /* RsyncGUIApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RsyncGUIApp.swift; path = RsyncGUI/RsyncGUIApp.swift; sourceTree = "<group>"; };
@@ -117,7 +111,6 @@
 		47A0D38A87F482DE72217C85 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = RsyncGUI/Views/ContentView.swift; sourceTree = "<group>"; };
 		4AB5A4475246EFD82B180AB5 /* ConnectionTest.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConnectionTest.swift; path = RsyncGUI/Models/ConnectionTest.swift; sourceTree = "<group>"; };
 		4CB4C812EF164CF579B8723D /* DeltaReport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DeltaReport.swift; path = RsyncGUI/Models/DeltaReport.swift; sourceTree = "<group>"; };
-		525652212BC206EFC0413518 /* AIBackendStatusMenu.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AIBackendStatusMenu.swift; path = RsyncGUI/Services/AIBackendStatusMenu.swift; sourceTree = "<group>"; };
 		5684BBFA718F2AA2DC46E26E /* JobListView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JobListView.swift; path = RsyncGUI/Views/JobListView.swift; sourceTree = "<group>"; };
 		6078B9C270C3DFB1F180CA3F /* ExecutionHistory.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExecutionHistory.swift; path = RsyncGUI/Models/ExecutionHistory.swift; sourceTree = "<group>"; };
 		67BF5F2A34C332BBEF401524 /* ModernDesign.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ModernDesign.swift; path = RsyncGUI/Design/ModernDesign.swift; sourceTree = "<group>"; };
@@ -126,22 +119,24 @@
 		7C1BDDADDD297E7F8CAF104D /* TestProgressView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TestProgressView.swift; path = RsyncGUI/Views/TestProgressView.swift; sourceTree = "<group>"; };
 		8D615CBF19C8524C0C7FE9FD /* JobEditorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JobEditorView.swift; path = RsyncGUI/Views/JobEditorView.swift; sourceTree = "<group>"; };
 		A5031762659B84C5717A6268 /* CommandBuilderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CommandBuilderTests.swift; sourceTree = "<group>"; };
-		A65F21CD34865F6C33A60947 /* AIBackendManager+Enhanced.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "AIBackendManager+Enhanced.swift"; path = "RsyncGUI/Services/AIBackendManager+Enhanced.swift"; sourceTree = "<group>"; };
 		AI1NSIGHT5SERV1CEF1LEREF1 /* AIInsightsService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AIInsightsService.swift; path = RsyncGUI/Services/AIInsightsService.swift; sourceTree = "<group>"; };
 		AI1NSIGHTV1EWF1LEREF12345 /* AIInsightsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AIInsightsView.swift; path = RsyncGUI/Views/AIInsightsView.swift; sourceTree = "<group>"; };
-		AIBACKENDMGR1FILEREF1234 /* AIBackendManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AIBackendManager.swift; path = RsyncGUI/Services/AIBackendManager.swift; sourceTree = "<group>"; };
 		BAF5B1E2A7F640E96D1263B4 /* RsyncExecutor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RsyncExecutor.swift; path = RsyncGUI/Services/RsyncExecutor.swift; sourceTree = "<group>"; };
 		C0524EE8D6032F69C5D3B81B /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = Info.plist; path = RsyncGUI/Info.plist; sourceTree = "<group>"; };
 		C1300EC32CF13FEAF866BEB8 /* AdvancedExecutionService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AdvancedExecutionService.swift; path = RsyncGUI/Services/AdvancedExecutionService.swift; sourceTree = "<group>"; };
 		D18D90307EA5D1AAE8FC075E /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		DD8FCC6E8527BC87FE6148AD /* AppAI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppAI.swift; path = RsyncGUI/AI/AppAI.swift; sourceTree = "<group>"; };
 		EDDE33F4C68FAC036C1E4EDE /* JobDetailView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JobDetailView.swift; path = RsyncGUI/Views/JobDetailView.swift; sourceTree = "<group>"; };
 		EE96445DCFA962CFEDC89752 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SettingsView.swift; path = RsyncGUI/Views/SettingsView.swift; sourceTree = "<group>"; };
 		F5106288DF8535D0CCC0EB4E /* RsyncGUI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RsyncGUI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F670173A93CD07D603A51D71 /* ExecutionHistoryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExecutionHistoryView.swift; path = RsyncGUI/Views/ExecutionHistoryView.swift; sourceTree = "<group>"; };
 		FB5B2B02DFC13B7EA918212F /* SyncJob.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SyncJob.swift; path = RsyncGUI/Models/SyncJob.swift; sourceTree = "<group>"; };
 		JHTVF123456789ABCDEF1234 /* JobHistoryTabView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JobHistoryTabView.swift; path = RsyncGUI/Views/JobHistoryTabView.swift; sourceTree = "<group>"; };
+		LLMASSISTV1FILEREF123456 /* LLMAssistViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LLMAssistViews.swift; path = RsyncGUI/Views/LLMAssistViews.swift; sourceTree = "<group>"; };
 		PARALL1SM1FILEREF12345678 /* ParallelismConfig.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ParallelismConfig.swift; path = RsyncGUI/Models/ParallelismConfig.swift; sourceTree = "<group>"; };
+		RSTESTS1FILEREF123456789 /* RsyncSuggestionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RsyncSuggestionTests.swift; sourceTree = "<group>"; };
 		RSYNCGU1ENT1TLEM1234567 /* RsyncGUI.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; name = RsyncGUI.entitlements; path = RsyncGUI/RsyncGUI.entitlements; sourceTree = "<group>"; };
+		RSYNCSUGG1FILEREF1234567 /* RsyncSuggestionService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RsyncSuggestionService.swift; path = RsyncGUI/Services/RsyncSuggestionService.swift; sourceTree = "<group>"; };
 		TEST1BUNDLE1PRODUCT123456 /* RsyncGUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RsyncGUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		TEST1CMDINJECT1FILEREF123 /* CommandInjectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandInjectionTests.swift; sourceTree = "<group>"; };
 		TEST1DELTARPT1FILEREF1234 /* DeltaReportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeltaReportTests.swift; sourceTree = "<group>"; };
@@ -166,16 +161,6 @@
 		W1DGET1MAINSRC1FILE123456 /* RsyncGUIWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RsyncGUIWidget.swift; sourceTree = "<group>"; };
 		W1DGET1SHARED1FILE1234567 /* SharedDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedDataManager.swift; sourceTree = "<group>"; };
 		W1DGETDATASYNC1FILEREF12 /* WidgetDataSync.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WidgetDataSync.swift; path = RsyncGUI/Services/WidgetDataSync.swift; sourceTree = "<group>"; };
-		MODELREG1FILEREF12345678 /* ModelRegistry.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ModelRegistry.swift; path = RsyncGUI/Services/ModelRegistry.swift; sourceTree = "<group>"; };
-		OPENROUTER1FILEREF123456 /* OpenRouterProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OpenRouterProvider.swift; path = RsyncGUI/Services/OpenRouterProvider.swift; sourceTree = "<group>"; };
-		KEYCHAIN1FILEREF12345678 /* KeychainStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KeychainStore.swift; path = RsyncGUI/Services/KeychainStore.swift; sourceTree = "<group>"; };
-		LLMBALANCE1FILEREF123456 /* LLMLoadBalancerService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LLMLoadBalancerService.swift; path = RsyncGUI/Services/LLMLoadBalancerService.swift; sourceTree = "<group>"; };
-		RSYNCSUGG1FILEREF1234567 /* RsyncSuggestionService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RsyncSuggestionService.swift; path = RsyncGUI/Services/RsyncSuggestionService.swift; sourceTree = "<group>"; };
-		LLMBTYPE1FILEREF12345678 /* LLMBackendType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LLMBackendType.swift; path = RsyncGUI/Models/LLMBackendType.swift; sourceTree = "<group>"; };
-		LLMSUPPORT1FILEREF123456 /* LLMSupportTypes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LLMSupportTypes.swift; path = RsyncGUI/Models/LLMSupportTypes.swift; sourceTree = "<group>"; };
-		LLMASSISTV1FILEREF123456 /* LLMAssistViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LLMAssistViews.swift; path = RsyncGUI/Views/LLMAssistViews.swift; sourceTree = "<group>"; };
-		LBTESTS1FILEREF123456789 /* LoadBalancerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadBalancerTests.swift; sourceTree = "<group>"; };
-		RSTESTS1FILEREF123456789 /* RsyncSuggestionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RsyncSuggestionTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -184,6 +169,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				891346F74C8330BE33025CFC /* Cocoa.framework in Frameworks */,
+				FC88127518751902380A1D9A /* NovaAIKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -214,8 +200,6 @@
 				FB5B2B02DFC13B7EA918212F /* SyncJob.swift */,
 				4AB5A4475246EFD82B180AB5 /* ConnectionTest.swift */,
 				6078B9C270C3DFB1F180CA3F /* ExecutionHistory.swift */,
-				LLMBTYPE1FILEREF12345678 /* LLMBackendType.swift */,
-				LLMSUPPORT1FILEREF123456 /* LLMSupportTypes.swift */,
 			);
 			name = Models;
 			sourceTree = "<group>";
@@ -223,8 +207,6 @@
 		3CBDD4BB9DBB3B7410411DEA /* AIBackend */ = {
 			isa = PBXGroup;
 			children = (
-				A65F21CD34865F6C33A60947 /* AIBackendManager+Enhanced.swift */,
-				525652212BC206EFC0413518 /* AIBackendStatusMenu.swift */,
 			);
 			name = AIBackend;
 			sourceTree = "<group>";
@@ -246,6 +228,8 @@
 				W1DGET1GROUP1FOLDER123456 /* RsyncGUI Widget */,
 				TEST1GROUP1FOLDER12345678 /* RsyncGUITests */,
 				3CBDD4BB9DBB3B7410411DEA /* AIBackend */,
+				DD8FCC6E8527BC87FE6148AD /* AppAI.swift */,
+				31E803502B92A162ED64D690 /* AIKitAdoptionTests.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -277,17 +261,12 @@
 			isa = PBXGroup;
 			children = (
 				AI1NSIGHT5SERV1CEF1LEREF1 /* AIInsightsService.swift */,
-				AIBACKENDMGR1FILEREF1234 /* AIBackendManager.swift */,
 				C1300EC32CF13FEAF866BEB8 /* AdvancedExecutionService.swift */,
 				7983F3BBEEF19FF95292426B /* JobManager.swift */,
 				BAF5B1E2A7F640E96D1263B4 /* RsyncExecutor.swift */,
 				0D721D714FA57020723CD52D /* ScheduleManager.swift */,
 				0501948699D7168C7FAFCDDC /* MenuBarManager.swift */,
 				W1DGETDATASYNC1FILEREF12 /* WidgetDataSync.swift */,
-				MODELREG1FILEREF12345678 /* ModelRegistry.swift */,
-				OPENROUTER1FILEREF123456 /* OpenRouterProvider.swift */,
-				KEYCHAIN1FILEREF12345678 /* KeychainStore.swift */,
-				LLMBALANCE1FILEREF123456 /* LLMLoadBalancerService.swift */,
 				RSYNCSUGG1FILEREF1234567 /* RsyncSuggestionService.swift */,
 			);
 			name = Services;
@@ -358,7 +337,6 @@
 				TEST1WIDGETDT1FILEREF1234 /* WidgetDataTests.swift */,
 				TEST1NOVAAPI1FILEREF12345 /* NovaAPITests.swift */,
 				A5031762659B84C5717A6268 /* CommandBuilderTests.swift */,
-				LBTESTS1FILEREF123456789 /* LoadBalancerTests.swift */,
 				RSTESTS1FILEREF123456789 /* RsyncSuggestionTests.swift */,
 			);
 			path = RsyncGUITests;
@@ -394,6 +372,9 @@
 				W1DGET1DEPENDENCY12345678 /* PBXTargetDependency */,
 			);
 			name = RsyncGUI;
+			packageProductDependencies = (
+				BD2F9554B72135E0C0F8E910 /* NovaAIKit */,
+			);
 			productName = RsyncGUI;
 			productReference = F5106288DF8535D0CCC0EB4E /* RsyncGUI.app */;
 			productType = "com.apple.product-type.application";
@@ -465,6 +446,9 @@
 			);
 			mainGroup = 626C9A52082D52EA5B2B3696;
 			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				A06756C2FF63C21EC39CCD91 /* XCRemoteSwiftPackageReference "NovaAIKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A03A1AFE3B105549A17FBBDE /* Products */;
 			projectDirPath = "";
@@ -510,7 +494,6 @@
 			files = (
 				AI1NSIGHT5SERV1CEBLD01234 /* AIInsightsService.swift in Sources */,
 				AI1NSIGHTV1EWBLD12345678 /* AIInsightsView.swift in Sources */,
-				AIBACKENDMGR1BLDFILE1234 /* AIBackendManager.swift in Sources */,
 				AA4CFE293EFB6914FFCE58B4 /* DeltaReport.swift in Sources */,
 				408EF7ED937BB7A1B936420C /* RsyncOptions.swift in Sources */,
 				PARALL1SM1BLDFILE12345678 /* ParallelismConfig.swift in Sources */,
@@ -536,17 +519,10 @@
 				9CBB5767AE7FECE6D6F329BB /* MenuBarManager.swift in Sources */,
 				94678A6B39B29BE9B0DB924D /* ModernDesign.swift in Sources */,
 				W1DGETDATASYNC1BLDFILE12 /* WidgetDataSync.swift in Sources */,
-				445A92C3E85B0445DD3CE0F5 /* AIBackendManager+Enhanced.swift in Sources */,
-				A39615CCF66F3666DDCE7573 /* AIBackendStatusMenu.swift in Sources */,
 				DA4CAC4B477003225AE0008D /* NovaAPIServer.swift in Sources */,
-				MODELREG1BLDFILE12345678 /* ModelRegistry.swift in Sources */,
-				OPENROUTER1BLDFILE123456 /* OpenRouterProvider.swift in Sources */,
-				KEYCHAIN1BLDFILE12345678 /* KeychainStore.swift in Sources */,
-				LLMBALANCE1BLDFILE123456 /* LLMLoadBalancerService.swift in Sources */,
 				RSYNCSUGG1BLDFILE1234567 /* RsyncSuggestionService.swift in Sources */,
-				LLMBTYPE1BLDFILE12345678 /* LLMBackendType.swift in Sources */,
-				LLMSUPPORT1BLDFILE123456 /* LLMSupportTypes.swift in Sources */,
 				LLMASSISTV1BLDFILE123456 /* LLMAssistViews.swift in Sources */,
+				E0936C51F1A935C04D0799BF /* AppAI.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -571,8 +547,8 @@
 				TEST1WIDGETDT1BLDFILE1234 /* WidgetDataTests.swift in Sources */,
 				TEST1NOVAAPI1BLDFILE12345 /* NovaAPITests.swift in Sources */,
 				D3BAA9CF67D89D0E88613C7D /* CommandBuilderTests.swift in Sources */,
-				LBTESTS1BLDFILE123456789 /* LoadBalancerTests.swift in Sources */,
 				RSTESTS1BLDFILE123456789 /* RsyncSuggestionTests.swift in Sources */,
+				B6C6A7B74F312A0B1C356420 /* AIKitAdoptionTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -607,7 +583,6 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = RsyncGUI/RsyncGUI.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
@@ -632,7 +607,6 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = RsyncGUI/RsyncGUI.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
@@ -814,12 +788,10 @@
 		W1DGET1DEBUG1CONFIG12345 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = "RsyncGUI Widget/RsyncGUI_Widget.entitlements";
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 19;
+				CURRENT_PROJECT_VERSION = 20;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "RsyncGUI Widget/Info.plist";
@@ -831,7 +803,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.7.4;
+				MARKETING_VERSION = 1.8.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jordankoch.rsyncgui.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
@@ -845,12 +817,10 @@
 		W1DGET1RELEASE1CONFIG123 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = "RsyncGUI Widget/RsyncGUI_Widget.entitlements";
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 19;
+				CURRENT_PROJECT_VERSION = 20;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "RsyncGUI Widget/Info.plist";
@@ -862,7 +832,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.7.4;
+				MARKETING_VERSION = 1.8.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jordankoch.rsyncgui.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
@@ -913,6 +883,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A06756C2FF63C21EC39CCD91 /* XCRemoteSwiftPackageReference "NovaAIKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kochj23/NovaAIKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BD2F9554B72135E0C0F8E910 /* NovaAIKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A06756C2FF63C21EC39CCD91 /* XCRemoteSwiftPackageReference "NovaAIKit" */;
+			productName = NovaAIKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 7E36AB7EAB6EF6BF0006B836 /* Project object */;
 }
