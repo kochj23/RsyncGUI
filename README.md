@@ -14,6 +14,17 @@ AI assistant (NovaAIKit) that turns plain English into a reviewed rsync command.
 
 ---
 
+<!-- watch-it-play:start -->
+## See it in action
+
+A narrated tour of RsyncGUI (Nova's AI voice; all data on screen is synthetic sample data).
+
+**[RsyncGUI: rsync backups with a friendly Mac front end](https://www.youtube.com/watch?v=f_4efSjttes)**
+
+<a href="https://www.youtube.com/watch?v=f_4efSjttes"><img src="https://img.youtube.com/vi/f_4efSjttes/hqdefault.jpg" width="640" alt="RsyncGUI: rsync backups with a friendly Mac front end"></a>
+
+<!-- watch-it-play:end -->
+
 ## Features
 
 | Feature | Description |
