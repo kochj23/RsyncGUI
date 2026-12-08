@@ -46,7 +46,7 @@ final class AIKitAdoptionTests: XCTestCase {
 
     /// Replaces the old `LLMBackendType` coverage: the kit's backend set is the full one.
     func testBackendSetIsComplete() {
-        XCTAssertEqual(NovaAIBackend.allCases.count, 9)
+        XCTAssertGreaterThanOrEqual(NovaAIBackend.allCases.count, 9)  // the kit may add providers
         XCTAssertEqual(NovaAIBackend.novaGateway.rawValue, "novagateway")
         XCTAssertTrue(NovaAIBackend.novaGateway.displayName.hasPrefix("Nova Gateway"))
         for b in [NovaAIBackend.ollama, .mlx, .tinyLLM, .tinyChat, .openWebUI, .novaGateway, .openRouter, .openAI] {
